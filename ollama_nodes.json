@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    {
+      "id": "mac",
+      "name": "Mac 本机",
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen3.8:27b-mlx",
+      "enabled": true
+    },
+    {
+      "id": "node_http_Cainiao Station at No. 20, Food Street, Vanke Seasons Flower City",
+      "name": "http://Cainiao Station at No. 20, Food Street, Vanke Seasons Flower City",
+      "base_url": "http://Cainiao Station at No. 20, Food Street, Vanke Seasons Flower City",
+      "model": "qwen3.5:4b",
+      "enabled": true
+    }
+  ]
+}

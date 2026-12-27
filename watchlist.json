@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "groups": [
+    {
+      "id": "default",
+      "name": "默认分组",
+      "order": 0
+    }
+  ],
+  "stocks": [
+    {
+      "code": "sh513050",
+      "name": "中概互联网ETF易方达",
+      "group_id": "default"
+    },
+    {
+      "code": "sh513100",
+      "name": "纳指ETF国泰",
+      "group_id": "default"
+    },
+    {
+      "code": "sh600190",
+      "name": "退市锦港",
+      "group_id": "default"
+    },
+    {
+      "code": "sh600234",
+      "name": "科新发展",
+      "group_id": "default"
+    },
+    {
+      "code": "sz000088",
+      "name": "盐田港",
+      "group_id": "default"
+    }
+  ]
+}

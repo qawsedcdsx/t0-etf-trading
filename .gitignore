@@ -1,0 +1,23 @@
+# ===== 环境与依赖（不推，体积大且可重建）=====
+venv/
+__pycache__/
+*.pyc
+
+# ===== 隧道 / 二进制 / 缓存（不推，含本地状态与大文件）=====
+.tunnel/
+.screenshots/
+*.zip
+.DS_Store
+
+# ===== 敏感配置（不推，含凭据）=====
+.env
+
+# ===== TRAE 本地配置（不推）=====
+.trae/
+quick-links/
+
+# ===== 本地数据产物（不推，可由代码/训练重新生成；如需纳入告诉我）=====
+*.xlsx
+train_state.json
+train_best.xlsx
+stock_tracker.xlsx
