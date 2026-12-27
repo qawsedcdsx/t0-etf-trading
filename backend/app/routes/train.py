@@ -1041,7 +1041,8 @@ def train_nodes_update(payload: dict = Body(...)):
         new_nodes = payload.get("nodes")
         if isinstance(new_nodes, list):
             nodes = new_nodes
-    elif action in ("add", "update"):
+    elif action == "update":
+        # 按 id 覆盖已有节点
         base_url = str(data.get("base_url") or "").strip()
         if not base_url:
             return {"ok": False, "message": "缺少 base_url"}
@@ -1057,12 +1058,31 @@ def train_nodes_update(payload: dict = Body(...)):
         }
         replaced = False
         for i, n in enumerate(nodes):
-            if n.get("id") == node_id or n.get("base_url").rstrip("/") == entry["base_url"]:
+            if n.get("id") == node_id:
                 nodes[i] = entry
                 replaced = True
                 break
         if not replaced:
             nodes.append(entry)
+    elif action == "add":
+        base_url = str(data.get("base_url") or "").strip()
+        if not base_url:
+            return {"ok": False, "message": "缺少 base_url"}
+        if not base_url.startswith("http"):
+            base_url = "http://" + base_url
+        base_url = base_url.rstrip("/")
+        node_id = str(data.get("id") or "").strip() or ("node_" + base_url.replace("://", "_").replace("/", "_").replace(":", "_"))
+        # 同地址不允许重复添加：避免误把主节点覆盖掉（旧逻辑 add 按 base_url 覆盖会丢失原节点配置）
+        for n in nodes:
+            if n.get("base_url").rstrip("/") == base_url:
+                return {"ok": False, "message": f"该地址已有节点「{n.get('name')}」，请勿重复添加"}
+        nodes.append({
+            "id": node_id,
+            "name": str(data.get("name") or node_id).strip(),
+            "base_url": base_url,
+            "model": str(data.get("model") or DEFAULT_MODEL).strip(),
+            "enabled": bool(data.get("enabled", True)),
+        })
     elif action == "delete":
         node_id = str(data.get("id") or "").strip()
         nodes = [n for n in nodes if n.get("id") != node_id]
